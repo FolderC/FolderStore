@@ -31,16 +31,15 @@ Copyright 2026 F8LDR Folder · Apache License 2.0
 ## 설치
 
 1. `FolderStore.rbxm`을 받아 Studio의 `ServerStorage`에서 오른쪽 클릭 → Insert from File로 넣습니다.
-2. `ServerScriptService에 넣기` 안의 `FolderStore`를 `ServerScriptService`로 옮깁니다.
+2. `ServerScriptService에 넣기` 안의 `FolderStore`와 `FolderPanel`을 `ServerScriptService`로 옮깁니다.
 3. `ReplicatedStorage에 넣기` 안의 `FolderClient`를 `ReplicatedStorage`로 옮깁니다.
-4. 관리자 패널을 쓰려면 `FolderPanel`도 `ServerScriptService`로 옮기고, `FolderPanel.Settings`의 `owner.users`에 내 UserId를 적습니다.
-5. 서버 스크립트에서 저장소를 만들고 패널을 시작합니다.
+4. `FolderPanel`(관리자 패널)은 옮기기만 하면 따로 코드 없이 자동으로 켜집니다. 게임을 만든 사람이 소유자입니다. 다른 사람에게 등급을 주려면 `FolderPanel.Settings`에 UserId를 적습니다.
+5. 서버 스크립트에서 저장소를 만듭니다. 패널은 처음 만든 저장소에 자동으로 연결됩니다.
 
 ```lua
 local ServerScriptService = game:GetService("ServerScriptService")
 
 local FolderStore = require(ServerScriptService.FolderStore)
-local FolderPanel = require(ServerScriptService.FolderPanel)
 
 local playerData = FolderStore.new("PlayerData", {
 	Currency = { Coins = 0 },
@@ -50,8 +49,6 @@ local playerData = FolderStore.new("PlayerData", {
 		["코인"] = "Currency.Coins",
 	},
 })
-
-FolderPanel.start(playerData)
 ```
 
 6. Studio에서 테스트하려면 게임 설정의 **Studio의 API 서비스 접근 허용**을 켭니다.
@@ -70,4 +67,4 @@ FolderPanel.start(playerData)
 
 Apache License 2.0, Copyright 2026 F8LDR Folder
 
-자유롭게 쓰고 고칠 수 있으며, 다시 배포할 때는 라이선스와 작자 표시를 남겨 주세요. 전문은 `LICENSE.txt`에 있습니다.
+자유롭게 쓰고 고칠 수 있으며, 다시 배포할 때는 라이선스와 작자 표시를 남겨 주세요. 전문은 `LICENSE`에 있습니다.
